@@ -1,0 +1,233 @@
+/* 
+   COMP125 Assignment #3 
+   Student: Yushan Wang (301508247)
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #9acbd2;
+  padding: 1rem 0;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header img {
+  max-width: 100%;
+  height: auto;
+  padding-left: 80px;
+  margin-left: 1000px;
+}
+
+main {
+  flex: 1;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main > h3 {
+  text-align: center;
+  color: #45798e;
+  margin-bottom: 1.5rem;
+}
+
+article {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+article h1 {
+  color: #acb3bb;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#lightBox {
+  background: #363535;
+  color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+#lbImages img {
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+  margin: 8px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+#lbImages img:hover {
+  transform: scale(1.05);
+  box-shadow: #56a5a5 0 2.5px 12px;
+}
+
+.navBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+}
+
+#lbPrev { left: 15px; }
+#lbNext { right: 15px; }
+
+#playPauseBtn {
+  margin-top: 1rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #e67e22;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#playPauseBtn:hover { background-color: #d35400; }
+
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+#overlay figure {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+#overlay img {
+  max-width: 90vw;
+  max-height: 70vh;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+#overlay figcaption {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+#overlay button {
+  background: #3498db;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#overlay button:hover {
+  background: #2980b9;
+}
+
+#closeOverlay {
+  background: #95a5a6;
+}
+
+#closeOverlay:hover {
+  background: #7f8c8d;
+}
+
+#favorites {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+#favList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.favItem img {
+  width: 100px;
+  border: 3px solid #e74c3c;
+  border-radius: 8px;
+}
+
+.favItem button {
+  background: #c0392b;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.favItem button:hover { background: #a93226; }
+
+#message {
+  margin-top: 1rem;
+  text-align: center;
+  font-weight: bold;
+  display: none;
+}
+
+#message.error {
+  background: #fadbd8;
+  color: #c0392b;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+#message.success {
+  background: #d5efda;
+  color: #27ae60;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+footer {
+  background: #65a7b5;
+  color: #ecf0f1;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
